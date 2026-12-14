@@ -11,7 +11,7 @@ export default function Gallery() {
   return (
     <section
       id="gallery"
-      className="mx-auto max-w-7xl px-6 py-24 lg:px-8 lg:py-32"
+      className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24"
     >
       <div className="flex items-end justify-between gap-6">
         <div>

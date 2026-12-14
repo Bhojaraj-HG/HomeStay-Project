@@ -15,7 +15,7 @@ export default function Footer() {
             </span>
 
             <span className="display text-xl font-semibold">
-              KodachadriStays
+              Kodachadri Stays
             </span>
           </div>
 
@@ -27,7 +27,7 @@ export default function Footer() {
         <div className="text-right text-xs text-white/40">
           © 2026 KodachadriStays. All rights reserved.
           <br />
-          Kodachadri, Karnataka
+          Kodachadri, Valur, Karnataka
         </div>
       </div>
     </footer>

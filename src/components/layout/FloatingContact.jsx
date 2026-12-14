@@ -1,9 +1,25 @@
+import { useEffect, useState } from "react";
 import { MessageCircle, Phone } from "lucide-react";
 import { siteConfig } from "../../data/siteData";
 
 export default function FloatingContact() {
+  const [enquiryVisible, setEnquiryVisible] = useState(false);
   const phoneNumber = siteConfig.phone.replace(/[^\d+]/g, "");
   const phoneDigits = phoneNumber.replace(/\D/g, "");
+
+  useEffect(() => {
+    const enquirySection = document.querySelector("#enquire");
+    if (!enquirySection) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setEnquiryVisible(entry.isIntersecting);
+    });
+    observer.observe(enquirySection);
+
+    return () => observer.disconnect();
+  }, []);
+
+  if (enquiryVisible) return null;
 
   return (
     <div className="fixed bottom-6 right-4 z-[60] flex flex-col gap-3 xl:hidden">

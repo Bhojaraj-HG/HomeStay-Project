@@ -34,7 +34,7 @@ const kodachadriImage = destinations.find(
 
 export default function Transport() {
   return (
-    <section id="transport" className="bg-cream py-24 lg:py-32">
+    <section id="transport" className="bg-cream py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
           <div>

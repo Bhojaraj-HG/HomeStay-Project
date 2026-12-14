@@ -3,23 +3,45 @@ import emailjs from "@emailjs/browser";
 import {
   Check,
   MapPin,
+  Minus,
   Phone,
+  Plus,
   Send,
   Mail,
 } from "lucide-react";
 
 const enquiryEmail = "kantharajnellibeedu@gmail.com";
+const minimumGuests = 1;
 
-function Field({ label, name, placeholder, type = "text" }) {
+function formatDateForInput(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function addCalendarDays(value, days) {
+  const [year, month, day] = value.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+  date.setDate(date.getDate() + days);
+  return formatDateForInput(date);
+}
+
+function Field({ label, name, placeholder, type = "text", autoComplete, inputMode }) {
   return (
     <div>
-      <label className="text-xs font-semibold">{label}</label>
+      <label htmlFor={name} className="text-xs font-semibold">
+        {label}
+      </label>
 
       <input
         required
+        id={name}
         name={name}
         type={type}
         placeholder={placeholder}
+        autoComplete={autoComplete}
+        inputMode={inputMode}
         className="mt-2 w-full rounded-2xl border border-ink/10 bg-cream px-4 py-3.5 text-sm outline-none focus:border-pine"
       />
     </div>
@@ -30,9 +52,20 @@ export default function Enquiry() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [checkIn, setCheckIn] = useState("");
+  const [checkOut, setCheckOut] = useState("");
+  const [dateError, setDateError] = useState("");
+  const [guestCount, setGuestCount] = useState(minimumGuests);
+  const today = formatDateForInput(new Date());
 
   async function submit(event) {
     event.preventDefault();
+
+    if (!checkIn || !checkOut || checkOut <= checkIn) {
+      setDateError("Check-out must be after check-in.");
+      return;
+    }
+
     const formData = new FormData(event.currentTarget);
     const serviceId = "service_b6aazcv";
     const templateId = "template_jpasgzp";
@@ -54,6 +87,7 @@ export default function Enquiry() {
           to_email: enquiryEmail,
           from_name: formData.get("name"),
           reply_to: formData.get("email"),
+          phone: formData.get("phone"),
           check_in: formData.get("checkIn"),
           check_out: formData.get("checkOut"),
           guests: formData.get("guests"),
@@ -70,8 +104,8 @@ export default function Enquiry() {
   }
 
   return (
-    <section id="enquire" className="bg-[#e8e3d8] py-24 lg:py-32">
-      <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[.85fr_1.15fr] lg:px-8">
+    <section id="enquire" className="bg-[#e8e3d8] py-16 lg:py-24">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[.85fr_1.15fr] lg:px-8">
         <div>
           <p className="eyebrow">Plan a slower weekend</p>
 
@@ -99,7 +133,7 @@ export default function Enquiry() {
 
             <div className="flex items-center gap-3">
               <MapPin size={16} />
-              <span>Kodachadri, Karnataka</span>
+              <span>Kodachadri, Valur, Karnataka</span>
             </div>
           </div>
         </div>
@@ -135,34 +169,118 @@ export default function Enquiry() {
           ) : (
             <>
               <div className="grid gap-5 sm:grid-cols-2">
-                <Field label="Your name" name="name" placeholder="Name" />
+                <Field
+                  label="Your name"
+                  name="name"
+                  placeholder="Name"
+                  autoComplete="name"
+                />
 
+                <Field
+                  label="Phone number"
+                  name="phone"
+                  placeholder="+91 98765 43210"
+                  type="tel"
+                  autoComplete="tel"
+                  inputMode="tel"
+                />
+              </div>
+
+              <div className="mt-5">
                 <Field
                   label="Email"
                   name="email"
                   placeholder="you@example.com"
                   type="email"
+                  autoComplete="email"
                 />
               </div>
 
               <div className="mt-5 grid gap-5 sm:grid-cols-2">
-                <Field label="Check in" name="checkIn" type="date" />
-                <Field label="Check out" name="checkOut" type="date" />
+                <div>
+                  <label htmlFor="checkIn" className="text-xs font-semibold">
+                    Check in
+                  </label>
+                  <input
+                    required
+                    id="checkIn"
+                    name="checkIn"
+                    type="date"
+                    min={today}
+                    value={checkIn}
+                    onChange={(event) => {
+                      const nextCheckIn = event.target.value;
+                      setCheckIn(nextCheckIn);
+                      if (checkOut && checkOut <= nextCheckIn) {
+                        setCheckOut("");
+                      }
+                      setDateError("");
+                    }}
+                    className="mt-2 w-full rounded-2xl border border-ink/10 bg-cream px-4 py-3.5 text-sm outline-none focus:border-pine"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="checkOut" className="text-xs font-semibold">
+                    Check out
+                  </label>
+                  <input
+                    required
+                    id="checkOut"
+                    name="checkOut"
+                    type="date"
+                    min={addCalendarDays(checkIn || today, 1)}
+                    value={checkOut}
+                    aria-invalid={Boolean(dateError)}
+                    aria-describedby={dateError ? "date-error" : undefined}
+                    onChange={(event) => {
+                      setCheckOut(event.target.value);
+                      setDateError("");
+                    }}
+                    className="mt-2 w-full rounded-2xl border border-ink/10 bg-cream px-4 py-3.5 text-sm outline-none focus:border-pine"
+                  />
+                </div>
               </div>
 
-              <div className="mt-5">
-                <label className="text-xs font-semibold">Guests</label>
+              {dateError && (
+                <p id="date-error" role="alert" className="mt-2 text-sm text-red-700">
+                  {dateError}
+                </p>
+              )}
 
-                <select
-                  name="guests"
-                  className="mt-2 w-full rounded-2xl border border-ink/10 bg-cream px-4 py-3.5 text-sm outline-none focus:border-pine"
-                >
-                  <option>2 guests</option>
-                  <option>3–4 guests</option>
-                  <option>5–6 guests</option>
-                  <option>7–8 guests</option>
-                </select>
-              </div>
+              <fieldset className="mt-5 min-w-0 border-0 p-0">
+                <legend className="text-xs font-semibold">Guests</legend>
+                <div className="mt-2 flex min-h-14 items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-cream px-4 py-2">
+                  <span
+                    aria-live="polite"
+                    aria-atomic="true"
+                    className="min-w-[7rem] text-sm font-medium"
+                  >
+                    {guestCount} {guestCount === 1 ? "guest" : "guests"}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      aria-label="Remove one guest"
+                      disabled={guestCount <= minimumGuests}
+                      onClick={() =>
+                        setGuestCount((count) => Math.max(minimumGuests, count - 1))
+                      }
+                      className="grid h-10 w-10 place-items-center rounded-full border border-ink/15 transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      <Minus size={16} aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Add one guest"
+                      onClick={() => setGuestCount((count) => count + 1)}
+                      className="grid h-10 w-10 place-items-center rounded-full border border-ink/15 transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+                    >
+                      <Plus size={16} aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+                <input type="hidden" name="guests" value={`${guestCount} guests`} />
+              </fieldset>
 
               <div className="mt-5">
                 <label className="text-xs font-semibold">Message</label>

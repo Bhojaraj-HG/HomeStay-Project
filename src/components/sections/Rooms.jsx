@@ -7,7 +7,7 @@ import {
 import {rooms} from "../../data/rooms"
 export default function Rooms() {
   return (
-    <section className="mx-auto max-w-7xl px-6 py-24 lg:px-8 lg:py-32">
+    <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
       <div className="grid gap-12 lg:grid-cols-[.75fr_1.25fr]">
         <div>
           <p className="eyebrow">Sleep well</p>

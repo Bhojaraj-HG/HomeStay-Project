@@ -11,15 +11,15 @@ export default function Navbar() {
   const links = ["Stay", "Explore", "Transport", "Gallery", "Story"];
 
   return (
-    <header className="fixed left-0 right-0 top-0 z-50 px-4 pt-4 sm:px-6 lg:px-8">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/15 bg-ink/90 px-4 py-3 text-white shadow-lg backdrop-blur-xl sm:px-6">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink/95 text-white shadow-lg backdrop-blur-xl">
+      <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="#home" className="flex items-center gap-2">
           <span className="grid h-9 w-9 place-items-center rounded-full bg-white/10">
             <Trees size={18} />
           </span>
 
           <span className="display text-xl font-semibold tracking-tight">
-            KodachadriStays
+            Kodachadri Stays
           </span>
         </a>
 
@@ -53,7 +53,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="mx-auto mt-2 max-w-7xl rounded-3xl bg-ink p-4 text-white shadow-xl md:hidden">
+        <div className="mx-4 mt-2 rounded-2xl bg-ink p-3 text-white shadow-xl sm:mx-6 md:hidden">
           {[...links, "Enquire"].map((item) => (
             <a
               key={item}

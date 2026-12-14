@@ -8,7 +8,7 @@ export default function FAQ() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section className="mx-auto max-w-4xl px-6 py-24 lg:py-28">
+    <section className="mx-auto max-w-4xl px-6 py-16 lg:py-20">
       <p className="eyebrow text-center">Good to know</p>
 
       <h2 className="display mt-3 text-center text-5xl font-semibold">

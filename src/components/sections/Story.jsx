@@ -11,7 +11,7 @@ export default function Story() {
   return (
     <section
       id="story"
-      className="mx-auto grid max-w-7xl gap-12 px-6 py-24 lg:grid-cols-[.85fr_1.15fr] lg:px-8 lg:py-32"
+      className="mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-[.85fr_1.15fr] lg:px-8 lg:py-24"
     >
       <div>
         <p className="eyebrow">A different kind of stay</p>

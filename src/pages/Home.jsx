@@ -25,9 +25,9 @@ function Home() {
         <Transport />
         <Rooms />
         {/* <Testimonial /> */}
-        <Gallery />
+        {/* <Gallery /> */}
         <Enquiry />
-        <FAQ />
+        {/* <FAQ /> */}
       </main>
 
       <Footer />

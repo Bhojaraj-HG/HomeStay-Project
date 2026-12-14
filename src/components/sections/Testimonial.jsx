@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 export default function Testimonial() {
   return (
-    <section className="relative overflow-hidden bg-ink py-24 text-white lg:py-32">
+    <section className="relative overflow-hidden bg-ink py-16 text-white lg:py-24">
       <div className="absolute -right-24 -top-32 h-80 w-80 rounded-full border border-white/10" />
       <div className="absolute -bottom-44 -left-20 h-96 w-96 rounded-full border border-white/10" />
 
