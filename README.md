@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-# HomeStay-Project
-=======
 # Whispering Pines — React + Vite + Tailwind
 
 Single-page homestay portfolio built with React, Vite, Tailwind CSS and Lucide React.
@@ -46,4 +43,3 @@ npm run preview
 ```
 
 The current App.jsx preserves the complete working single-page implementation. The components folders are ready for further extraction without changing the visual design.
->>>>>>> 7248305 (initial commit)
