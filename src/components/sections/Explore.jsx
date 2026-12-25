@@ -67,7 +67,7 @@ export default function Explore() {
                       : destination.name,
                   )
                 }
-                className="group relative h-[420px] w-full rounded-[2rem] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine [perspective:1200px]"
+                className="group relative h-[470px] w-full rounded-[2rem] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine [perspective:1200px]"
               >
                 <span
                   className={`absolute inset-0 block transition-transform duration-700 ease-in-out [transform-style:preserve-3d] motion-reduce:transition-none ${
@@ -77,7 +77,7 @@ export default function Explore() {
                   }`}
                 >
                   <span className="absolute inset-0 block overflow-hidden rounded-[2rem] bg-white text-ink shadow-soft [backface-visibility:hidden]">
-                    <span className="relative block h-60 overflow-hidden">
+                    <span className="relative block h-56 overflow-hidden">
                       <img
                         src={destination.image}
                         alt={destination.name}
@@ -89,9 +89,9 @@ export default function Explore() {
                       </span>
                     </span>
 
-                    <span className="block p-5">
-                      <span className="flex items-center justify-between gap-3">
-                        <span className="display text-3xl font-semibold">
+                    <span className="flex h-[246px] flex-col p-5">
+                      <span className="flex items-start justify-between gap-3">
+                        <span className="display line-clamp-2 min-h-16 text-2xl font-semibold leading-[1.05]">
                           {destination.name}
                         </span>
                         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cream">
@@ -99,11 +99,11 @@ export default function Explore() {
                         </span>
                       </span>
 
-                      <span className="mt-2 block text-sm leading-6 text-ink/55">
+                      <span className="mt-1 line-clamp-3 min-h-15 overflow-hidden text-xs leading-5 text-ink/55">
                         {destination.blurb}
                       </span>
 
-                      <span className="mt-4 flex gap-4 text-xs font-semibold text-ink/50">
+                      <span className="mt-auto flex items-center gap-3 border-t border-ink/10 pt-3 text-xs font-semibold text-ink/50">
                         <span>{destination.distance}</span>
                         <span aria-hidden="true">•</span>
                         <span>{destination.time} drive</span>
@@ -111,37 +111,37 @@ export default function Explore() {
                     </span>
                   </span>
 
-                  <span className="absolute inset-0 flex flex-col rounded-[2rem] bg-pine p-6 text-left text-white shadow-soft [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-7">
+                  <span className="absolute inset-0 flex flex-col overflow-hidden rounded-[2rem] bg-pine p-5 text-left text-white shadow-soft [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-6">
                     <span className="eyebrow !text-sand">Selected route</span>
-                    <span className="display mt-3 text-4xl font-semibold leading-tight">
+                    <span className="display mt-2 line-clamp-2 text-[2rem] font-semibold leading-[1.05]">
                       {destination.name}
                     </span>
-                    <span className="mt-3 text-sm leading-6 text-white/70">
+                    <span className="mt-2 max-h-16 overflow-y-auto pr-1 text-xs leading-5 text-white/70 [scrollbar-width:thin]">
                       {destination.blurb}
                     </span>
 
-                    <span className="mt-6 rounded-2xl bg-white/10 p-4">
+                    <span className="mt-4 shrink-0 rounded-2xl bg-white/10 p-3">
                       <span className="flex items-center justify-between text-sm">
                         <span className="text-white/60">Distance</span>
                         <b>{destination.distance}</b>
                       </span>
-                      <span className="my-3 block h-px bg-white/10" />
+                      <span className="my-2 block h-px bg-white/10" />
                       <span className="flex items-center justify-between text-sm">
                         <span className="text-white/60">Drive</span>
                         <b>{destination.time}</b>
                       </span>
-                      <span className="my-3 block h-px bg-white/10" />
+                      <span className="my-2 block h-px bg-white/10" />
                       <span className="flex items-center justify-between text-sm">
                         <span className="text-white/60">Best for</span>
                         <b>{destination.type}</b>
                       </span>
                     </span>
 
-                    <span className="mt-auto flex items-center gap-2 pt-5 text-xs text-white/60">
+                    <span className="mt-auto flex items-center gap-2 pt-3 text-xs text-white/60">
                       <Compass size={15} aria-hidden="true" />
                       Local driver available on request
                     </span>
-                    <span className="mt-4 flex items-center gap-2 text-xs font-semibold text-white/80">
+                    <span className="mt-2 flex items-center gap-2 text-xs font-semibold text-white/80">
                       <RotateCcw size={14} aria-hidden="true" />
                       Tap to see destination
                     </span>

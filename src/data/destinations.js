@@ -37,7 +37,7 @@ export const destinations = [
     image:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoOcEAX2B266XDwc_I93TNRcrBUSR0D5dQyLdT8K14fmNlaX3armht6Wc&s=10",
     blurb:
-      "Majestic roaring waterfalls plunging through dramatic mist-filled gorges.",
+      "Majestic roaring waterfalls plunging through dramatic mist-filled gorges.Majestic roaring waterfalls plunging through dramatic mist-filled gorges.",
   },
   {
     name: "Sri Bheemeshwara Temple and Falls",
