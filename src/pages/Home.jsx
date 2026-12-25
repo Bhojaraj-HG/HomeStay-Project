@@ -21,9 +21,10 @@ function Home() {
         <Hero />
         <Stats />
         <Story />
+        <Rooms />
         <Explore />
         <Transport />
-        <Rooms />
+
         {/* <Testimonial /> */}
         {/* <Gallery /> */}
         <Enquiry />

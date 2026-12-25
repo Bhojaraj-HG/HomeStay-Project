@@ -8,46 +8,57 @@ import {rooms} from "../../data/rooms"
 export default function Rooms() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
-      <div className="grid gap-12 lg:grid-cols-[.75fr_1.25fr]">
-        <div>
-          <p className="eyebrow">Sleep well</p>
+      <div>
+        <div className="max-w-2xl">
+          <p className="eyebrow">COMFORT & CALM</p>
 
           <h2 className="display mt-3 text-5xl font-semibold leading-none sm:text-6xl">
-            Three rooms.
+            Find your place
             <br />
-            <i>One mood.</i>
+            <i>to stay.</i>
           </h2>
 
-          <p className="mt-6 max-w-sm text-sm leading-6 text-ink/60">
-            Natural textures, soft linen and big windows. Designed to feel like
-            part of the landscape, not separate from it.
+          <p className="mt-5 max-w-lg text-sm leading-6 text-ink/60">
+            Explore a handpicked collection of stays around Kodachadri, each
+            with its own character and a warm local welcome.
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {rooms.map((room) => (
-            <div
+            <a
               key={room.name}
-              className="group flex items-center gap-5 rounded-[1.75rem] border border-ink/10 bg-white p-3 transition hover:shadow-soft"
+              href="#enquire"
+              aria-label={`Enquire about ${room.name}`}
+              className="group overflow-hidden rounded-[1.75rem] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
             >
-              <img
-                src={room.image}
-                alt={room.name}
-                className="h-28 w-32 rounded-2xl object-cover sm:h-32 sm:w-44"
-              />
+              <div className="h-64 overflow-hidden bg-cream sm:h-72">
+                <img
+                  src={room.image}
+                  alt={room.name}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                />
+              </div>
 
-              <div className="flex-1">
-                <p className="eyebrow">Room</p>
-
-                <h3 className="display mt-1 text-3xl font-semibold">
+              <div className="p-5 sm:p-6">
+                <h3 className="display min-h-16 text-3xl font-semibold leading-tight">
                   {room.name}
                 </h3>
 
-                <p className="mt-1 text-sm text-ink/50">{room.meta}</p>
-              </div>
+                <p className="mt-2 text-sm leading-6 text-ink/55">
+                  {room.meta}
+                </p>
 
-              <ArrowRight className="mr-3 hidden text-ink/30 transition group-hover:translate-x-1 group-hover:text-ink sm:block" />
-            </div>
+                <span className="mt-6 flex items-center justify-between border-t border-ink/10 pt-4 text-xs font-semibold text-ink/60">
+                  Enquire about this stay
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-cream text-ink transition group-hover:bg-pine group-hover:text-white">
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </span>
+                </span>
+              </div>
+            </a>
           ))}
         </div>
       </div>

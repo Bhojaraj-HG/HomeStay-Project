@@ -8,7 +8,7 @@ import {
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
-  const links = ["Stay", "Explore", "Transport", "Gallery", "Story"];
+  const links = ["Stay", "Explore", "Transport"];
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink/95 text-white shadow-lg backdrop-blur-xl">
