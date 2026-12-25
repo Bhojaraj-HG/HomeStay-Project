@@ -23,7 +23,7 @@ const transportOptions = [
   {
     title: "Station & bus-stop pickup",
     description:
-      "Pickup and drop can be arranged from Shimoga, Kundapura, Byndoor and Kollur.",
+      "Pickup and drop can be arranged from Shimoga, Sagara, Kollur and Nittur.",
     icon: MapPin,
   },
 ];
